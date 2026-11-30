@@ -1,0 +1,10 @@
+# Supabase CLI configuration for RoomSplit Edge Functions
+
+[functions.account-lifecycle-cleanup]
+# Enforces constant-time authorization inside index.ts via LIFECYCLE_CRON_SECRET
+# (x-lifecycle-cron-secret / Bearer) or SUPABASE_SERVICE_ROLE_KEY, so disable
+# gateway-level JWT verification for scheduled cron invocations.
+verify_jwt = false
+
+[functions.storage-usage-monitor]
+verify_jwt = false

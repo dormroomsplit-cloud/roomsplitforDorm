@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com https://*.protect.clerk.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://img.clerk.com; connect-src 'self' ws: wss: https: https://*.protect.clerk.com:*; frame-src 'self' https://challenges.cloudflare.com https://*.protect.clerk.com https://*.clerk.accounts.dev https://*.clerk.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#8B151B" />
+    <title>RoomSplit · Shared Student Expenses & Group Fund</title>
+    <meta name="description" content="Manage shared dorm expenses, member contributions, personal loans and peer financial settlements." />
+    <meta property="og:title" content="RoomSplit · Shared Student Expenses & Group Fund" />
+    <meta property="og:description" content="Manage shared dorm expenses, member contributions, personal loans and peer financial settlements." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <style>
+      @keyframes rsBootFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes rsBootBar {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(260%); }
+      }
+      .rs-boot-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background-color: #fafafa;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        opacity: 0;
+        animation: rsBootFadeIn 200ms ease-out 180ms forwards;
+      }
+      .rs-boot-mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        background-color: #8b151b;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        box-shadow: 0 10px 24px -6px rgba(139, 21, 27, 0.28);
+        margin-bottom: 14px;
+      }
+      .rs-boot-track {
+        width: 112px;
+        height: 3px;
+        border-radius: 9999px;
+        background-color: #ededf0;
+        overflow: hidden;
+      }
+      .rs-boot-bar {
+        width: 42%;
+        height: 100%;
+        border-radius: 9999px;
+        background-color: #8b151b;
+        animation: rsBootBar 1.15s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rs-boot-shell {
+          animation: none;
+          opacity: 1;
+        }
+        .rs-boot-bar {
+          animation: none;
+          width: 60%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="rs-boot-shell" role="status" aria-label="Loading RoomSplit">
+        <div class="rs-boot-mark">RS</div>
+        <div class="rs-boot-track"><div class="rs-boot-bar"></div></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
